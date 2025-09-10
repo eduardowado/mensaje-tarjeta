@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Uso de tarjeta</title>
+  <title>Control de Tarjeta</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -35,25 +35,46 @@
     .miguel { background-color: #28a745; }  /* Verde */
     .nancy { background-color: #dc3545; }   /* Rojo */
     .lupito { background-color: #ff9800; }  /* Naranja */
+    
+    /* --- NUEVO ESTILO PARA EL BOTÓN DE DEVOLUCIÓN --- */
+    .devuelta { 
+        background-color: #6c757d; /* Gris */
+        margin-top: 40px; /* Un poco más de espacio arriba */
+    }
+
   </style>
 </head>
 <body>
-  <h2>¿Quién usó la tarjeta?</h2>
+  <h2>¿Quién tiene la tarjeta?</h2>
 
   <button class="eduardo" onclick="sendMsg('Eduardo')">Eduardo</button>
   <button class="miguel" onclick="sendMsg('Miguel')">Miguel</button>
   <button class="nancy" onclick="sendMsg('Nancy')">Nancy</button>
   <button class="lupito" onclick="sendMsg('Lupito')">Lupito</button>
 
+  <button class="devuelta" onclick="sendReturnMsg()">Mamá ya tiene la tarjeta</button>
+
   <script>
+    const phone = "5218131398944"; // Número de tu papá
+
     function sendMsg(name) {
-      let phone = "5218131398944"; // Número de tu papá en formato internacional (52 = México)
       let now = new Date();
       let fecha = now.toLocaleDateString("es-MX");
       let hora = now.toLocaleTimeString("es-MX");
+      // Mensaje cuando alguien TOMA la tarjeta
       let mensaje = `Le presté la tarjeta a ${name}. Fecha: ${fecha}, Hora: ${hora}.`;
 
-      // Abrir WhatsApp con el mensaje
+      window.location.href = `https://wa.me/${phone}?text=${encodeURIComponent(mensaje)}`;
+    }
+
+    // --- NUEVA FUNCIÓN PARA EL MENSAJE DE DEVOLUCIÓN ---
+    function sendReturnMsg() {
+      let now = new Date();
+      let fecha = now.toLocaleDateString("es-MX");
+      let hora = now.toLocaleTimeString("es-MX");
+      // Mensaje cuando la tarjeta es DEVUELTA
+      let mensaje = `La tarjeta ya fue devuelta. Mamá la tiene. Fecha: ${fecha}, Hora: ${hora}.`;
+
       window.location.href = `https://wa.me/${phone}?text=${encodeURIComponent(mensaje)}`;
     }
   </script>
