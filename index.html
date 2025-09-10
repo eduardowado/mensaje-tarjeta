@@ -7,20 +7,28 @@
     body {
       font-family: Arial, sans-serif;
       text-align: center;
-      padding: 30px;
+      padding: 20px;
       background: #f0f4f7;
     }
     h2 {
       color: #333;
-      margin-bottom: 30px;
+      margin-bottom: 20px;
+    }
+    /* Contenedor para cada par de botones */
+    .person-container {
+      margin: 20px auto;
+      max-width: 400px;
+    }
+    /* Flexbox para poner botones lado a lado */
+    .button-group {
+      display: flex;
+      justify-content: center;
+      gap: 10px; /* Espacio entre botones */
     }
     button {
-      display: block;
-      width: 80%;
-      max-width: 300px;
-      margin: 15px auto;
-      padding: 20px;
-      font-size: 20px;
+      flex: 1; /* Hace que los botones compartan el espacio */
+      padding: 18px;
+      font-size: 18px;
       font-weight: bold;
       border: none;
       border-radius: 12px;
@@ -31,50 +39,62 @@
     button:hover {
       transform: scale(1.05);
     }
+    /* Estilos de color */
     .eduardo { background-color: #007bff; } /* Azul */
     .miguel { background-color: #28a745; }  /* Verde */
     .nancy { background-color: #dc3545; }   /* Rojo */
     .lupito { background-color: #ff9800; }  /* Naranja */
-    
-    /* --- NUEVO ESTILO PARA EL BOTÓN DE DEVOLUCIÓN --- */
-    .devuelta { 
-        background-color: #6c757d; /* Gris */
-        margin-top: 40px; /* Un poco más de espacio arriba */
-    }
-
   </style>
 </head>
 <body>
   <h2>¿Quién tiene la tarjeta?</h2>
 
-  <button class="eduardo" onclick="sendMsg('Eduardo')">Eduardo</button>
-  <button class="miguel" onclick="sendMsg('Miguel')">Miguel</button>
-  <button class="nancy" onclick="sendMsg('Nancy')">Nancy</button>
-  <button class="lupito" onclick="sendMsg('Lupito')">Lupito</button>
+  <div class="person-container">
+    <div class="button-group">
+      <button class="eduardo" onclick="sendTakeMsg('Eduardo')">Eduardo la tomó</button>
+      <button class="eduardo" onclick="sendReturnMsg('Eduardo')">Eduardo devolvió</button>
+    </div>
+  </div>
 
-  <button class="devuelta" onclick="sendReturnMsg()">Mamá ya tiene la tarjeta</button>
+  <div class="person-container">
+    <div class="button-group">
+      <button class="miguel" onclick="sendTakeMsg('Miguel')">Miguel la tomó</button>
+      <button class="miguel" onclick="sendReturnMsg('Miguel')">Miguel devolvió</button>
+    </div>
+  </div>
+
+  <div class="person-container">
+    <div class="button-group">
+      <button class="nancy" onclick="sendTakeMsg('Nancy')">Nancy la tomó</button>
+      <button class="nancy" onclick="sendReturnMsg('Nancy')">Nancy devolvió</button>
+    </div>
+  </div>
+
+  <div class="person-container">
+    <div class="button-group">
+      <button class="lupito" onclick="sendTakeMsg('Lupito')">Lupito la tomó</button>
+      <button class="lupito" onclick="sendReturnMsg('Lupito')">Lupito devolvió</button>
+    </div>
+  </div>
 
   <script>
     const phone = "5218131398944"; // Número de tu papá
 
-    function sendMsg(name) {
-      let now = new Date();
-      let fecha = now.toLocaleDateString("es-MX");
-      let hora = now.toLocaleTimeString("es-MX");
-      // Mensaje cuando alguien TOMA la tarjeta
-      let mensaje = `Le presté la tarjeta a ${name}. Fecha: ${fecha}, Hora: ${hora}.`;
-
+    // Función para cuando alguien TOMA la tarjeta
+    function sendTakeMsg(name) {
+      const now = new Date();
+      const fecha = now.toLocaleDateString("es-MX");
+      const hora = now.toLocaleTimeString("es-MX");
+      const mensaje = `Le presté la tarjeta a ${name}. Fecha: ${fecha}, Hora: ${hora}.`;
       window.location.href = `https://wa.me/${phone}?text=${encodeURIComponent(mensaje)}`;
     }
 
-    // --- NUEVA FUNCIÓN PARA EL MENSAJE DE DEVOLUCIÓN ---
-    function sendReturnMsg() {
-      let now = new Date();
-      let fecha = now.toLocaleDateString("es-MX");
-      let hora = now.toLocaleTimeString("es-MX");
-      // Mensaje cuando la tarjeta es DEVUELTA
-      let mensaje = `La tarjeta ya fue devuelta. Mamá la tiene. Fecha: ${fecha}, Hora: ${hora}.`;
-
+    // Función para cuando alguien DEVUELVE la tarjeta
+    function sendReturnMsg(name) {
+      const now = new Date();
+      const fecha = now.toLocaleDateString("es-MX");
+      const hora = now.toLocaleTimeString("es-MX");
+      const mensaje = `${name} devolvió la tarjeta. Fecha: ${fecha}, Hora: ${hora}.`;
       window.location.href = `https://wa.me/${phone}?text=${encodeURIComponent(mensaje)}`;
     }
   </script>
